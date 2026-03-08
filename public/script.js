@@ -1,13 +1,15 @@
 let alertaEditant = null;
 
+// Funcio per carregar les alertes des del servidor
 async function carregarAlertes() {
-
+    //peticio al servidor
     const resposta = await fetch('/api/alertes');
-    const alertes = await resposta.json();
+    const alertes = await resposta.json(); //Conversió a JSON
 
     const container = document.getElementById("alertes");
     container.innerHTML = "";
 
+    // Recorrem les alertes i les mostrem al HTML
     alertes.forEach(alerta => {
 
         const div = document.createElement("div");
@@ -32,6 +34,7 @@ async function carregarAlertes() {
     });
 }
 
+// Funció per editar una alerta
 function editarAlerta(id, tipus, nivell, area, descripcio) {
 
     alertaEditant = id;
@@ -43,11 +46,12 @@ function editarAlerta(id, tipus, nivell, area, descripcio) {
 
 }
 
-
+// Funció crear Alerta
 async function crearAlerta(event) {
 
     event.preventDefault();
 
+    // Creem un objecte alerta amb les dades del formulari
     const alerta = {
 
         tipus: document.getElementById("tipus").value,
@@ -57,7 +61,7 @@ async function crearAlerta(event) {
         activa: true
 
     };
-
+    // Si estem editant una alerta, fem un PUT per actualitzar-la
     if (alertaEditant) {
 
         await fetch(`/api/alertes/${alertaEditant}`, {
@@ -71,7 +75,7 @@ async function crearAlerta(event) {
         });
 
         alertaEditant = null;
-
+        // Si no, fem un POST per crear una nova alerta
     } else {
 
         await fetch('/api/alertes', {
@@ -92,7 +96,7 @@ async function crearAlerta(event) {
 }
 
 
-
+// Funció Eliminar alerta
 async function eliminarAlerta(id) {
 
     await fetch(`/api/alertes/${id}`, {
