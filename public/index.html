@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="ca">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Alertes meteorològiques</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+    <h1>Alertes meteorològiques</h1>
+
+    <h2>Crear alerta</h2>
+
+    <form id="formAlerta">
+
+        <input type="text" id="tipus" placeholder="Tipus (Vent, Pluja...)" required>
+
+        <input type="text" id="nivell" placeholder="Nivell (Groga, Taronja...)" required>
+
+        <input type="text" id="area" placeholder="Àrea" required>
+
+        <input type="text" id="descripcio" placeholder="Descripció" required>
+
+        <button type="submit">Crear alerta</button>
+
+    </form>
+
+    <hr>
+
+    <h2>Llista d'alertes</h2>
+
+    <div id="alertes"></div>
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
